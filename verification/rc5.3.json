@@ -1,0 +1,56 @@
+{
+  "pluginVersion": "1.1.78-rc5.3",
+  "targetHost": "0.2.2-rc.5",
+  "officialUpstreamRelease": false,
+  "windowsRegression": {
+    "installerVersion": "1.1.78-rc5.3",
+    "realWindowsLockRejectedBeforeMutation": true,
+    "lockOwnerPidReported": true,
+    "lateBusyRollbackPreservesArchive": true,
+    "incompleteInstallGuard": true,
+    "recovery": true,
+    "repeatedRecovery": true,
+    "windowsPowerShell51": true,
+    "install": true,
+    "repeatInstall": true,
+    "exactRestore": true
+  },
+  "realWindows": {
+    "pluginVersion": "1.1.78-rc5.3",
+    "realMachine": true,
+    "httpStatus": 200,
+    "ready": true,
+    "surface": "desktop",
+    "pending": 0,
+    "applied": 50,
+    "total": 66,
+    "patchesLost": false,
+    "sealed": false,
+    "workspaceIdsPreserved": true,
+    "sessionIdsPreserved": true,
+    "sessionEventsByteIdentical": true,
+    "newCrashReports": false,
+    "uiAutomationVerified": false,
+    "modelRequestSent": false
+  },
+  "linux": {
+    "nativeLinuxTested": false,
+    "platformGuard": true,
+    "webLayoutSimulation": true,
+    "offlineInstall": true,
+    "repeatInstall": true,
+    "exactRestore": true,
+    "realWebStartupTested": false,
+    "systemdTested": false
+  },
+  "limitations": [
+    "No native Linux, systemd or real Linux Web startup test.",
+    "Desktop runtime API was tested; UI automation was unavailable.",
+    "No model request was sent."
+  ],
+  "publication": {
+    "documentationUpdated": true,
+    "upstreamChatScreenshotsExcluded": true,
+    "runtimeCodeChangedSinceMachineTest": false
+  }
+}

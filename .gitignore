@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.build-*/
+.dsh/
+.env
+.env.*
+*.log
+*.bak
+__pycache__/
+.DS_Store
+Thumbs.db

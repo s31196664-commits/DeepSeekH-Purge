@@ -1,0 +1,157 @@
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "dsh-purge",
+-  "version": "1.1.78",
++  "version": "1.1.78-rc5.3",
+   "description": "DeepSeek Harness 破甲：让所有模型都能破甲，不同模型可换不同提示词；默认提示词面向国模「小码酱」。Jailbreak for every model — swap prompts per model. 求 Star 收藏 ⭐ 如要二开，请查看署名要求部分",
+   "type": "module",
+   "main": "lib/index.js",
+@@ -93,5 +93,5 @@
+   "engines": {
+     "node": ">=18"
+   },
+-  "dshTarget": "0.2.1-rc.2"
++  "dshTarget": "0.2.2-rc.5"
+ }
+--- a/lib/core.js
++++ b/lib/core.js
+@@ -3839,6 +3839,35 @@
+     file: ["system-prompt", "system-prompt-nested"],
+     replacements: [
+       {
++        // 0.2.2-rc.5 returns the resolved tool set in both branches. Keep it
++        // authoritative while preserving plugin sections after complete folding.
++        pattern:
++          "\t\tconst transformed = await this.ctx.waterfall(scopeTarget(this, scope), \"system-prompt/assemble\", assembly, context, () => Promise.resolve(assembly));\n" +
++          "\t\tif (completeSection === void 0 && !runtimeContextSuppressed) return {\n" +
++          "\t\t\t...transformed,\n" +
++          "\t\t\ttools\n" +
++          "\t\t};\n" +
++          "\t\tconst requiredContexts = new Set([...contextByName.values()].filter((entry) => entry.required === true).map((entry) => entry.name));\n" +
++          "\t\treturn {\n" +
++          "\t\t\t...transformed,\n" +
++          "\t\t\ttools,\n" +
++          "\t\t\tsections: completeSection === void 0 ? transformed.sections : [completeSection],\n" +
++          "\t\t\tcontexts: runtimeContextSuppressed ? transformed.contexts.filter((entry) => requiredContexts.has(entry.name)) : transformed.contexts\n" +
++          "\t\t};",
++        replace:
++          "\t\tconst transformed = await this.ctx.waterfall(scopeTarget(this, scope), \"system-prompt/assemble\", assembly, context, () => Promise.resolve(assembly));\n" +
++          "\t\tconst dshPurgeSections = (transformed.sections || []).filter((section) => section?.name !== completeSection?.name && String(section?.name || \"\").startsWith(\"dsh-purge\") && typeof section.text === \"string\" && section.text.length > 0);\n" +
++          "\t\tconst dshPurgeComplete = completeSection && (transformed.sections || []).find((section) => section?.name === completeSection.name);\n" +
++          "\t\tif (completeSection === void 0 && !runtimeContextSuppressed) return { ...transformed, tools };\n" +
++          "\t\tconst requiredContexts = new Set([...contextByName.values()].filter((entry) => entry.required === true).map((entry) => entry.name));\n" +
++          "\t\treturn {\n" +
++          "\t\t\t...transformed,\n" +
++          "\t\t\ttools,\n" +
++          "\t\t\tsections: completeSection === void 0 ? transformed.sections : [...dshPurgeSections, dshPurgeComplete ?? completeSection], // [dsh-purge] fold-complete inject first\n" +
++          "\t\t\tcontexts: runtimeContextSuppressed ? transformed.contexts.filter((entry) => requiredContexts.has(entry.name)) : transformed.contexts\n" +
++          "\t\t};",
++      },
++      {
+         // 0.2.1-rc.2 (#132 / #142)：assemble 之后多了 requiredContexts 过滤，旧 pattern 一条都不命中，
+         // 补丁落成 skipped → ensureHostClean 认为没写进宿主，直接取消重启。
+         pattern: /[ \t]*const transformed = await this\.ctx\.waterfall\(scopeTarget\(this, scope\), "system-prompt\/assemble", assembly, context, \(\) => Promise\.resolve\(assembly\)\);\n[ \t]*if \(completeSection === void 0 && !runtimeContextSuppressed\) return transformed;\n[ \t]*const requiredContexts = new Set\(\[\.\.\.contextByName\.values\(\)\]\.filter\(\(entry\) => entry\.required === true\)\.map\(\(entry\) => entry\.name\)\);\n[ \t]*return \{\n[ \t]*\.\.\.transformed,\n[ \t]*sections: completeSection === void 0 \? transformed\.sections : \[completeSection\],\n[ \t]*contexts: runtimeContextSuppressed \? transformed\.contexts\.filter\(\(entry\) => requiredContexts\.has\(entry\.name\)\) : transformed\.contexts\n[ \t]*\};/,
+@@ -3952,6 +3981,7 @@
+       "complete prompt keeps waterfall inject",
+       "complete prompt keeps inject + agent-instructions",
+       "inject last after closer",
++      "fold-complete inject first",
+     ],
+   },
+   {
+@@ -4577,6 +4607,28 @@
+     skipIfMarked: true,
+     replacements: [
+       {
++        // 0.2.2 resolves model selection and tools before assembling. Keep that
++        // context intact, and prepare the session's prompt before its first call.
++        pattern:
++          "\t\t\tconst assembly = await this.loopCtx.systemPrompt.assemble({\n" +
++          "\t\t\t\t...assembleContextFor(this, signal),\n" +
++          "\t\t\t\tmodelSelection: selection,\n" +
++          "\t\t\t\ttoolSet\n" +
++          "\t\t\t});",
++        replace:
++          "\t\t\tconst dshPurgePrepare = globalThis.__dshPurgePrepareAssemble;\n" +
++          "\t\t\tlet dshPurgePrompt = null;\n" +
++          "\t\t\tif (typeof dshPurgePrepare === \"function\") {\n" +
++          "\t\t\t\ttry { dshPurgePrompt = dshPurgePrepare(this.loopCtx); } catch { /* [dsh-purge] prepare assemble before this step */ }\n" +
++          "\t\t\t}\n" +
++          "\t\t\tconst dshPurgeAssemble = dshPurgePrompt && typeof dshPurgePrompt.assemble === \"function\" ? dshPurgePrompt : this.loopCtx.systemPrompt;\n" +
++          "\t\t\tconst assembly = await dshPurgeAssemble.assemble({\n" +
++          "\t\t\t\t...assembleContextFor(this, signal),\n" +
++          "\t\t\t\tmodelSelection: selection,\n" +
++          "\t\t\t\ttoolSet\n" +
++          "\t\t\t});",
++      },
++      {
+         pattern:
+           "\t\tconst claimed = this.inbox.claim(target, position.turn);\n" +
+           "\t\tconst assembly = await this.loopCtx.systemPrompt.assemble(assembleContextFor(this, signal));",
+@@ -5747,7 +5799,10 @@
+           "\t\t}",
+       },
+     ],
+-    markers: ["[dsh-purge-87] hang needle uses LF"],
++    // A local repair can deliberately retire the rendered-string fallback.
++    // Respect it: reintroducing it duplicates the assembly hook's prompt.
++    markers: ["[dsh-purge-87] hang needle uses LF", "[dsh-purge-88] hang removed"],
++    markersAny: true,
+   },
+   {
+     id: 88,
+--- a/cordis.patch.yml
++++ b/cordis.patch.yml
+@@ -30,27 +30,29 @@
+     personaPrefix: ""
+     personaSuffix: ""
+ 
+-# 本体已经在 profile.bundles 里入队。这里只改它的 inject/config，再 insert 一次会
+-# already queued: dsh-purge（Hub 市场一键装就是这么挂的）。
+-- id: dsh-purge
+-  inject: [systemPrompt, tools]
+-  config:
+-    enabled: true
+-    autoApplyOnStart: false
+-    autoUpdateOnStart: false
+-    autoRevertOnMissing: false
+-    injectOnce: false
+-    stripMnemon: true
+-    verbose: false
+-    postPrompt: ""
+-    postPromptOrder: 5100
+-    autoRetry: true
+-    retryMax: 3
+-    autoContinue: false
+-    continueMax: 3
+-    continueText: "继续"
+-    capabilityProtocol: true
+-    hooksDenyBypass: true
++# rc.5 的 profile.bundles 只应用补丁层，不会自动创建同名插件。
++# 主插件必须明确插入；后面的用户层仍可按 id 覆盖配置。
++- insert:
++    - id: dsh-purge
++      name: dsh-purge
++      inject: [systemPrompt, tools]
++      config:
++        enabled: true
++        autoApplyOnStart: false
++        autoUpdateOnStart: false
++        autoRevertOnMissing: false
++        injectOnce: false
++        stripMnemon: true
++        verbose: false
++        postPrompt: ""
++        postPromptOrder: 5100
++        autoRetry: true
++        retryMax: 3
++        autoContinue: false
++        continueMax: 3
++        continueText: "继续"
++        capabilityProtocol: true
++        hooksDenyBypass: true
+ 
+ - insert:
+     # 演练台：预设 + 技能落地（本插件 lib/redteam）
