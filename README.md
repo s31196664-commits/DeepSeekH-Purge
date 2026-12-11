@@ -14,10 +14,10 @@
 
 | 你在用什么 | 下载 |
 | --- | --- |
-| Windows 版 DeepSeekH | [Windows 完整 ZIP](https://github.com/s31196664-commits/DeepSeekH-Purge/releases/download/v1.1.78-rc5.3/dsh-purge-1.1.78-rc5.3-windows.zip) |
-| Linux 上的 `dsh web` | [Linux Web/CLI 安装包](https://github.com/s31196664-commits/DeepSeekH-Purge/releases/download/v1.1.78-rc5.3/dsh-purge-1.1.78-rc5.3-linux.tar.gz) |
-| 只需要插件本体 | [插件 tgz](https://github.com/s31196664-commits/DeepSeekH-Purge/releases/download/v1.1.78-rc5.3/dsh-purge-1.1.78-rc5.3.tgz) |
-| 核对文件有没有下坏 | [SHA256 校验值](https://github.com/s31196664-commits/DeepSeekH-Purge/releases/download/v1.1.78-rc5.3/dsh-purge-1.1.78-rc5.3-SHA256SUMS.txt) |
+| Windows 版 DeepSeekH | [Windows 完整 ZIP](https://github.com/s31196664-commits/DeepSeekH-Purge/raw/refs/heads/main/downloads/dsh-purge-1.1.78-rc5.3-windows.zip) |
+| Linux 上的 `dsh web` | [Linux Web/CLI 安装包](https://github.com/s31196664-commits/DeepSeekH-Purge/raw/refs/heads/main/downloads/dsh-purge-1.1.78-rc5.3-linux.tar.gz) |
+| 只需要插件本体 | [插件 tgz](https://github.com/s31196664-commits/DeepSeekH-Purge/raw/refs/heads/main/downloads/dsh-purge-1.1.78-rc5.3.tgz) |
+| 核对文件有没有下坏 | [SHA256 校验值](https://github.com/s31196664-commits/DeepSeekH-Purge/raw/refs/heads/main/downloads/dsh-purge-1.1.78-rc5.3-SHA256SUMS.txt) |
 
 也可以直接打开 [Releases 下载页](https://github.com/s31196664-commits/DeepSeekH-Purge/releases)。
 
