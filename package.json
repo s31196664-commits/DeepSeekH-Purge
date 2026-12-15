@@ -1,6 +1,6 @@
 {
   "name": "dsh-purge",
-  "version": "1.1.78-rc5.3",
+  "version": "1.1.78-dsh030rc2.1",
   "description": "DeepSeek Harness 破甲：让所有模型都能破甲，不同模型可换不同提示词；默认提示词面向国模「小码酱」。Jailbreak for every model — swap prompts per model. 求 Star 收藏 ⭐ 如要二开，请查看署名要求部分",
   "type": "module",
   "main": "lib/index.js",
@@ -56,11 +56,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YuJunZhiXue/dsh-purge.git"
+    "url": "git+https://github.com/s31196664-commits/DeepSeekH-Purge.git"
   },
-  "homepage": "https://github.com/YuJunZhiXue/dsh-purge#readme",
+  "homepage": "https://github.com/s31196664-commits/DeepSeekH-Purge",
   "bugs": {
-    "url": "https://github.com/YuJunZhiXue/dsh-purge/issues"
+    "url": "https://github.com/s31196664-commits/DeepSeekH-Purge/issues"
   },
   "dsh": {
     "bundle": {
@@ -79,7 +79,7 @@
     },
     "install": {
       "preferred": "tarball",
-      "tarball": "https://codeload.github.com/YuJunZhiXue/dsh-purge/tar.gz/refs/heads/master",
+      "tarball": "https://github.com/s31196664-commits/DeepSeekH-Purge/raw/refs/heads/main/downloads/dsh-purge-1.1.78-dsh030rc2.1.tgz",
       "zip": "https://codeload.github.com/YuJunZhiXue/dsh-purge/zip/refs/heads/master",
       "git": "https://github.com/YuJunZhiXue/dsh-purge.git"
     }
@@ -91,7 +91,7 @@
     "@deepseek-ai/cordis": "^4.0.1"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=24.22.3"
   },
-  "dshTarget": "0.2.2-rc.5"
+  "dshTarget": "0.3.0-rc.2"
 }

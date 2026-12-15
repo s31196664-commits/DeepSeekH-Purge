@@ -1,0 +1,21 @@
+--- a/lib/core.js
++++ b/lib/core.js
+@@ -3839,6 +3839,10 @@
+     file: ["system-prompt", "system-prompt-nested"],
+     replacements: [
+       {
++        pattern: "if (completeSection !== void 0) presentation.sections = [completeSection];",
++        replace: "if (completeSection !== void 0) {\n\t\t\t// [dsh-purge] 030 complete preserves waterfall injection\n\t\t\tconst purge = presentation.sections.filter((s) => s.name !== completeSection.name && String(s.name || \"\").startsWith(\"dsh-purge\") && typeof s.text === \"string\" && s.text.length > 0);\n\t\t\tconst complete = presentation.sections.find((s) => s.name === completeSection.name) || completeSection;\n\t\t\tpresentation.sections = [...purge, complete];\n\t\t}",
++      },
++      {
+         // 0.2.2-rc.5 returns the resolved tool set in both branches. Keep it
+         // authoritative while preserving plugin sections after complete folding.
+         pattern:
+@@ -3982,6 +3986,7 @@
+       "complete prompt keeps inject + agent-instructions",
+       "inject last after closer",
+       "fold-complete inject first",
++      "030 complete preserves waterfall injection",
+     ],
+   },
+   {

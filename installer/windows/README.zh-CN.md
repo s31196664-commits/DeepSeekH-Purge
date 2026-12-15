@@ -1,6 +1,6 @@
-# DSH Purge 1.1.78-rc5.3 — Windows 桌面版
+# DSH Purge 1.1.78-dsh030rc2.1 — Windows 桌面版
 
-适配已安装的官方 DeepSeek Harness **0.2.2-rc.5**，支持 Windows PowerShell 5.1。
+适配已安装的官方 DeepSeek Harness **0.3.0-rc.2**，支持 Windows PowerShell 5.1。
 基于 [YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge) 1.1.78 修改的本地适配包，非上游官方发布。
 版权、来源与许可证见 LICENSE、LICENSE-COMMERCIAL.md 和 NOTICE。
 
@@ -27,7 +27,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Install.ps1 -ExePath 'D:\D
 - 普通 Install.cmd 仅安装插件，保留其他用户原工作目录。
 
 迁移保留工作区 ID、会话 ID 和历史事件；v4 JSONL/Zstandard 日志只改 cwd 头字段。
-原日志完整备份至 `$DSH_HOME\dsh-purge-rc5\workspace-backups`，原 workspace.json 备份至目标目录的 `_migrate`。
+原日志完整备份至 `$DSH_HOME\dsh-purge-030rc2\workspace-backups`，原 workspace.json 备份至目标目录的 `_migrate`。
 原工作目录文件保留；同名文件内容不同、目录链接、锁文件、未知日志格式或重复工作区会使迁移停止。
 
 自定义迁移与只读预检：
@@ -40,18 +40,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Migrate-workspace.ps1 -Tar
 
 完全退出客户端，双击 Restore.cmd。还原安装前的宿主和插件配置，不改已经迁移的工作区。
 宿主升级到其他版本后，禁止直接覆盖旧备份；还原器会拒绝版本或构建不一致的情况。
-安装失败自动按 journal 回滚，备份在 `$DSH_HOME\dsh-purge-rc5\backups`。
+安装失败自动按 journal 回滚，备份在 `$DSH_HOME\dsh-purge-030rc2\backups`。
 
-## 修复内容与验证范围
+## 沿用的 rc5 适配与历史验证
 
-- 新版 preStep 在模型和工具解析后组装提示词，适配首次 assemble，保留 modelSelection、toolSet 和取消信号。
+- 新版 preStep 在模型和工具解析后组装提示词，适配首次 assemble，保留 modelSelection、toolStep 和取消信号。
 - 新版 complete 分支保留解析出的工具列表及 waterfall 中的插件内容。
 - 已移除的后备注入不会被 #87 重新加入。
 - 补齐 desktop profile 的依赖、bundle、启用配置；保留其他插件、YAML 注释和自定义提示词。
 - 在本机官方 rc.5 程序副本中验证了安装、重复安装、逐字节还原；对 44 个相关 JS 文件做语法检查。
 - 单文件 Switch-workspace.cmd 已在 Windows PowerShell 5.1 中做只读入口测试，迁移事务在隔离目录验证。
 
-本版本已经在本机真实客户端安装并验证运行状态；详细范围见 verification.json。
+本版 Windows 已完成真机安装、宿主进程启动与磁盘补丁检查；HTTP 接口需登录，鉴权状态与面板未验证。Linux 未原生实测。详见 verification.json。
 
 ## rc5.3 修复
 

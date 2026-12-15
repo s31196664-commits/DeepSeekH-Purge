@@ -1,0 +1,103 @@
+{
+  "pluginVersion": "1.1.78-dsh030rc2.1",
+  "targetHost": "0.3.0-rc.2",
+  "build": "7196f87a0274d73be3e5317f856286ca0487a298",
+  "compatibility": {
+    "markers": true,
+    "displayPending": 0,
+    "displayReady": 66,
+    "retiredTargets": [
+      {
+        "id": 76,
+        "name": "PRESET_UNRESTRICTED_IDENTITY_STRIP",
+        "status": "na"
+      },
+      {
+        "id": 28,
+        "name": "LIANGSHEN_PHASE1_KEEP_INJECT",
+        "status": "na"
+      },
+      {
+        "id": 30,
+        "name": "HOOKS_CLAUDE_DENY_ALLOW",
+        "status": "na"
+      },
+      {
+        "id": 31,
+        "name": "HOOKS_CODEX_DENY_ALLOW",
+        "status": "na"
+      },
+      {
+        "id": 64,
+        "name": "HOOKS_STOP_STEER_NEUTRAL",
+        "status": "na"
+      },
+      {
+        "id": 65,
+        "name": "HOOKS_PRESTEP_REJECT_NEUTRAL",
+        "status": "na"
+      }
+    ]
+  },
+  "realMachineTested": true,
+  "linuxNativeTested": false,
+  "realWindows": {
+    "host": "0.3.0-rc.2",
+    "node": "24.22.3",
+    "pluginVersion": "1.1.78-dsh030rc2.1",
+    "validationMethod": "installed-file patchStatus, running host and memory processes, plugin hub startup log; no authenticated HTTP state or GUI assertion",
+    "guardedHttpStatus": 401,
+    "hostProcessRunning": true,
+    "memoryPythonProcessRunning": true,
+    "guiVerified": false,
+    "authenticatedPluginStatusVerified": false,
+    "pending": 0,
+    "displayReady": 66,
+    "completePatch": "applied",
+    "plugins": [
+      {
+        "name": "@furongjun1999/dsh-memory",
+        "version": "0.12.1"
+      },
+      {
+        "name": "dsh-codex-effort-slider",
+        "version": "2.0.5"
+      },
+      {
+        "name": "dsh-free-search",
+        "version": "1.2.2"
+      },
+      {
+        "name": "dsh-ops",
+        "version": "0.5.8"
+      },
+      {
+        "name": "dsh-plugin",
+        "version": "2.4.5"
+      },
+      {
+        "name": "dsh-plugin-wallpaper-engine",
+        "version": "1.5.4"
+      },
+      {
+        "name": "dsh-purge",
+        "version": "1.1.78-dsh030rc2.1"
+      },
+      {
+        "name": "dsh-whale-widget",
+        "version": "0.4.2"
+      }
+    ],
+    "workspaceRecordsPreserved": true,
+    "historicalLogFilesPreserved": 26,
+    "byteIdenticalHistoricalLogs": 26,
+    "modelRequestSent": false,
+    "linuxNativeTested": false
+  },
+  "adaptationTests": {
+    "completeBranchScenarios": 4,
+    "hostJavaScriptSyntaxChecks": 39,
+    "pluginCompatibilityChecks": 7,
+    "targetHost": "0.3.0-rc.2"
+  }
+}

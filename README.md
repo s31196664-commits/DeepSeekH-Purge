@@ -4,7 +4,7 @@
 
 支持提示词清洗、自定义提示词注入、宿主策略与工具限制调整，也把补丁的应用、状态检查、备份和还原放到了一起。想调提示词、换规则、处理更新后掉回去的补丁，直接在插件里操作。
 
-这份仓库是基于 [YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge) **1.1.78** 整理的适配版，当前版本 **`1.1.78-rc5.3`**，对应 **DeepSeek Harness `0.2.2-rc.5`**。保留上游署名、版权和许可证，适配修改与安装器也都放在仓库里。
+这份仓库是基于 [YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge) **1.1.78** 整理的适配版，当前版本 **`1.1.78-dsh030rc2.1`**，对应 **DeepSeek Harness `0.3.0-rc.2`**。保留上游署名、版权和许可证，适配修改与安装器也都放在仓库里。
 
 折腾过 DeepSeekH 的人，大概知道这些小问题有多磨人：更新一次，补丁被盖回去了；明明装完了，插件入口却没出来；点安装之后，一个被占用的 `app.asar` 就能把整个流程卡在半路。
 
@@ -14,12 +14,12 @@
 
 | 你在用什么 | 下载 |
 | --- | --- |
-| Windows 版 DeepSeekH | [Windows 完整 ZIP](https://github.com/s31196664-commits/DeepSeekH-Purge/raw/refs/heads/main/downloads/dsh-purge-1.1.78-rc5.3-windows.zip) |
-| Linux 上的 `dsh web` | [Linux Web/CLI 安装包](https://github.com/s31196664-commits/DeepSeekH-Purge/raw/refs/heads/main/downloads/dsh-purge-1.1.78-rc5.3-linux.tar.gz) |
-| 只需要插件本体 | [插件 tgz](https://github.com/s31196664-commits/DeepSeekH-Purge/raw/refs/heads/main/downloads/dsh-purge-1.1.78-rc5.3.tgz) |
-| 核对文件有没有下坏 | [SHA256 校验值](https://github.com/s31196664-commits/DeepSeekH-Purge/raw/refs/heads/main/downloads/dsh-purge-1.1.78-rc5.3-SHA256SUMS.txt) |
+| Windows 版 DeepSeekH | [Windows 完整 ZIP](https://github.com/s31196664-commits/DeepSeekH-Purge/raw/refs/heads/main/downloads/dsh-purge-1.1.78-dsh030rc2.1-windows.zip) |
+| Linux 上的 `dsh web` | [Linux Web/CLI 安装包](https://github.com/s31196664-commits/DeepSeekH-Purge/raw/refs/heads/main/downloads/dsh-purge-1.1.78-dsh030rc2.1-linux.tar.gz) |
+| 只需要插件本体 | [插件 tgz](https://github.com/s31196664-commits/DeepSeekH-Purge/raw/refs/heads/main/downloads/dsh-purge-1.1.78-dsh030rc2.1.tgz) |
+| 核对文件有没有下坏 | [SHA256 校验值](https://github.com/s31196664-commits/DeepSeekH-Purge/raw/refs/heads/main/downloads/dsh-purge-1.1.78-dsh030rc2.1-SHA256SUMS.txt) |
 
-也可以直接打开 [Releases 下载页](https://github.com/s31196664-commits/DeepSeekH-Purge/releases)。
+当前版本下载以上方链接为准；旧版仍保留在 Releases 和 downloads 中。
 
 **Windows 请把 ZIP 整个解压，再运行里面的 `Install.cmd`。** 安装器要用到旁边的 PowerShell 脚本、安装引擎和 `payload` 目录。只下载一个 CMD，会报缺少文件；这些文件本来就是一整套。
 
@@ -37,11 +37,11 @@ DeepSeekH 会在模型外面再加一层宿主行为：组装提示词、加入�
 
 破甲效果要看你接的模型、提示词和调用环境。**宿主补丁生效，不等于每个模型都会回答所有问题。** 模型自身的行为、远端 API 的限制，以及服务端返回的拒绝，仍然可能存在。
 
-## rc5.3 这次修了哪些地方
+## 0.3.0-rc.2 适配
 
 ### 跟上新版提示词组装流程
 
-新版 DeepSeekH 的 `preStep` 会先解析模型和工具，再组装提示词。这个适配版调整了相关补丁，保留 `modelSelection`、`toolSet` 和取消信号，避免改提示词时把正常调用链一起弄坏。
+新版 DeepSeekH 的 `preStep` 会先解析模型和工具，再组装提示词。这个适配版调整了相关补丁，保留 `modelSelection`、`toolStep` 和取消信号，避免改提示词时把正常调用链一起弄坏。
 
 `complete` 分支也补了适配：保留官方解析出的工具集合，以及 waterfall 中其他插件加入的内容。已经移除的后备提示词，不再被后续补丁重新写回。
 
@@ -49,7 +49,7 @@ DeepSeekH 会在模型外面再加一层宿主行为：组装提示词、加入�
 
 新版 `profile.bundles` 会读取补丁层，但不会自动创建同名主插件。之前可能出现一种很迷惑的情况：文件改好了，安装也结束了，Purge 本体却没挂进运行时。
 
-rc5.3 在 bundle 补丁层里明确插入主插件。实机启动后，`/dsh-purge/status` 已能正常返回状态。
+沿用 rc5.3 的修复：在 bundle 补丁层里明确插入主插件。本次确认桌面宿主与插件市场已启动，完整的鉴权状态接口尚未验证。
 
 ### 提前发现文件占用
 
@@ -108,7 +108,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Migrate-workspace.ps1 `
 
 ## Linux 安装
 
-Linux 包面向 **`dsh web`**，需要已经安装并初始化过官方 `@deepseek-ai/dsh 0.2.2-rc.5`，以及 **Node.js 24+**。
+Linux 包面向 **`dsh web`**，需要已经安装并初始化过官方 `@deepseek-ai/dsh 0.3.0-rc.2`，以及 **Node.js 24+**。
 
 先退出手动启动的 DSH，再在解压目录里运行：
 
@@ -138,19 +138,9 @@ dsh web
 
 先看 Purge 的插件入口是否出现，再看状态里的待应用补丁，而不是只看安装窗口有没有关闭。
 
-实机验证时，Windows 桌面客户端的状态接口返回过下面这些结果：
+本次在 Windows 真机安装了官方 `0.3.0-rc.2` 和 Purge `1.1.78-dsh030rc2.1`，并重新启动宿主。直接检查已安装文件的结果：显示层 66 项就绪、待应用 0 项，complete 分支补丁已应用，`app.asar` 已解包。
 
-```json
-{
-  "plugin_version": "1.1.78-rc5.3",
-  "ready": true,
-  "patches_pending": 0,
-  "patches_lost": false,
-  "asar_still_sealed": false
-}
-```
-
-这里的 HTTP 端口由客户端启动时分配，**不是固定端口**。不要照抄别人机器上的端口号。
+新版宿主给 HTTP 接口增加了登录校验，直接访问状态接口返回 401。这里没有把 401 算成插件故障，也没有跳过登录校验。桌面窗口未被自动化工具识别，因此本次没有核实面板显示、鉴权后的完整状态和实际模型回答。
 
 ## 出了问题，先看这里
 
@@ -168,7 +158,7 @@ dsh web
 
 **DeepSeekH 更新之后插件失效**
 
-先确认宿主版本。本包按 `0.2.2-rc.5` 制作，安装器会检查版本；宿主换了构建之后，也会拒绝直接拿旧快照覆盖还原。需要新版本适配时，再针对新宿主检查。
+先确认宿主版本。本包按 `0.3.0-rc.2` 制作，安装器会检查版本；宿主换了构建之后，也会拒绝直接拿旧快照覆盖还原。需要新版本适配时，再针对新宿主检查。
 
 **想撤回安装**
 
@@ -178,19 +168,19 @@ Windows 用 `Restore.cmd`；Linux 用 `sh Restore.sh`。还原会恢复该次安
 
 | 项目 | 当前记录 |
 | --- | --- |
-| Windows PowerShell 5.1 安装入口 | 通过 |
-| 安装前文件占用检测与 PID 提示 | 通过 |
-| 安装末尾发生占用时的回滚 | 通过 |
-| 未完成安装恢复、重复恢复 | 通过 |
-| 安装、重复安装、精确还原 | 隔离副本验证通过 |
-| Windows 真实客户端安装与启动 | 通过 |
-| 真实 Purge 状态接口 | HTTP 200，`ready=true`，待应用数 0 |
-| 原会话历史事件完整性 | 逐字节核对通过 |
-| Linux 离线安装、重复安装和还原 | 模拟文件布局验证通过 |
-| 原生 Linux / systemd / 真实 Web 启动 | 尚未实测 |
-| 模型请求与破甲成功率 | 未在这次验证中测试 |
+| Windows 官方 0.3.0-rc.2 安装、Purge 安装 | 真机通过 |
+| 桌面宿主进程、插件市场启动日志 | 已确认 |
+| 已安装补丁检查 | 66 项就绪，待应用 0 项 |
+| complete 分支的注入与完整段保留 | 4 个针对性场景通过 |
+| 相关宿主 JS 语法检查 | 39 个文件通过 |
+| 其他插件兼容声明 | 7 个插件检查通过 |
+| 原有工作区与会话 ID | 保留 |
+| 原有会话事件文件 | 26 个文件逐字节一致 |
+| 鉴权后的 Purge 状态接口、桌面面板 | 未验证；直接 HTTP 请求返回 401 |
+| 原生 Linux / systemd / 真实 Web 启动 | 未实测 |
+| 模型请求与破甲成功率 | 未测试 |
 
-这些记录覆盖安装、启动和插件状态。**这里没有“所有模型百分之百破甲”的测试结论。** 更具体的范围见 [验证记录](verification/rc5.3.json)。
+此前 rc5.3 做过占用、回滚、重复安装和 Linux 模拟布局测试，旧记录仍在仓库保留；本次未把旧测试当成 0.3 的复测结果。更具体的范围见 [验证记录](verification/030rc2.json)。
 
 ## 源码在哪里
 
@@ -206,7 +196,7 @@ verification/        发布时的验证记录
 tools/               从源码打包的脚本
 ```
 
-GitHub 的源码下载和上面的完整安装包用途不同。直接使用请下载 Releases；从源码重新打包，可以在仓库根目录运行：
+GitHub 的源码下载和上面的完整安装包用途不同。直接使用请下载上面的完整安装包；从源码重新打包，可以在仓库根目录运行：
 
 ```sh
 python tools/build-release.py
@@ -218,8 +208,12 @@ python tools/build-release.py
 
 原项目：[**YuJunZhiXue/dsh-purge**](https://github.com/YuJunZhiXue/dsh-purge)。原作者版权声明保留在 [NOTICE](NOTICE)。
 
-本仓库基于上游 1.1.78 修改，集中补充了 DeepSeekH `0.2.2-rc.5` 的适配、明确的主插件挂载，以及 Windows/Linux 安装器。上游原始说明可查阅 [中文说明](https://github.com/YuJunZhiXue/dsh-purge/blob/master/README.zh-CN.md) 和 [英文说明](https://github.com/YuJunZhiXue/dsh-purge/blob/master/README.md)。
+本仓库基于上游 1.1.78 修改，集中补充了 DeepSeekH `0.3.0-rc.2` 的适配、明确的主插件挂载，以及 Windows/Linux 安装器。上游原始说明可查阅 [中文说明](https://github.com/YuJunZhiXue/dsh-purge/blob/master/README.zh-CN.md) 和 [英文说明](https://github.com/YuJunZhiXue/dsh-purge/blob/master/README.md)。
 
 许可证原文见 [LICENSE](LICENSE)，上游附带的商业授权说明见 [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md)。再分发时请保留版权、许可证与来源说明。
 
 遇到问题可以 [提交 Issue](https://github.com/s31196664-commits/DeepSeekH-Purge/issues)。把操作系统、DeepSeekH 版本、插件版本、刚才做了什么和完整报错贴上来，会比只留一句“不能用”更容易定位。分享报错前，记得删掉账号、密钥和私人会话内容。
+
+## 2026-12-15 更新
+
+本版面向官方 DSH 0.3.0-rc.2，独立使用新的安装备份目录。适配新版 complete presentation 分支，保留注入段、工具选择和系统更新回调。旧版已移除的目标按不适用处理。Windows 完成真实安装、进程启动与磁盘补丁检查，鉴权接口及面板尚未验证；Linux 仍未原生实测，未进行模型破甲成功率测试。

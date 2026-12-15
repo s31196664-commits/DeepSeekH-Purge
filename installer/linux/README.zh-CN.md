@@ -1,6 +1,6 @@
-# DSH Purge 1.1.78-rc5.3 — Linux Web/CLI
+# DSH Purge 1.1.78-dsh030rc2.1 — Linux Web/CLI
 
-适配已安装的官方 **@deepseek-ai/dsh 0.2.2-rc.5**，需要运行 DSH 的 **Node.js 24+**。
+适配已安装的官方 **@deepseek-ai/dsh 0.3.0-rc.2**，需要运行 DSH 的 **Node.js 24+**。
 本包用于 `dsh web`，不处理 AppImage 或 Linux 桌面客户端。
 基于 [YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge) 1.1.78 修改，非上游官方发布。
 版权和许可证见 LICENSE、LICENSE-COMMERCIAL.md、NOTICE。
@@ -48,12 +48,12 @@ dsh web
 如果与已运行的用户服务一起使用，会先停止该服务并保持停止状态；需要自行启动。
 安装器只管理 systemd **用户服务**，不管理 root 系统服务。请使用 DSH 所属用户运行。
 
-安装前备份与日志放在 `$DSH_HOME/dsh-purge-rc5-linux`，失败自动回滚宿主和原配置。
+安装前备份与日志放在 `$DSH_HOME/dsh-purge-030rc2-linux`，失败自动回滚宿主和原配置。
 重复安装复用原备份；版本改变时拒绝直接覆盖旧备份还原。
 
 ## 验证范围
 
-插件主体已在官方 rc.5 包副本中完成补丁和语法验证。
+旧 rc5.3 的插件主体曾在官方 rc.5 包副本中验证；当前 0.3 版本范围请看本包 verification.json。
 Linux 安装器已完成 JS 语法检查、平台拒绝检查，以及 Windows 上模拟 Linux Web 文件布局的离线安装、重复安装和还原测试。
 **尚未进行原生 Linux、systemd 服务或真实 Web 启动的集成测试**。
 模拟测试没有覆盖 Linux 权限、软链接、原生依赖和真实服务生命周期；请按此范围评估本包。
