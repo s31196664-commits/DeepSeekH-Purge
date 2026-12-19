@@ -1,0 +1,73 @@
+{
+  "pluginVersion": "1.1.78-dsh030rc4.1",
+  "targetHost": "0.3.0-rc.4",
+  "hostBuild": "63fc956a03bd0f5959dc06614651ee8016a6b53e",
+  "isolation": {
+    "source": "Official unmodified Windows desktop installer, signature and SHA512 verified",
+    "patches": {
+      "applied": 64,
+      "pending": 0,
+      "unmatched": 0,
+      "skipped": 2,
+      "total": 66,
+      "ready": 66
+    },
+    "syntaxFiles": 48,
+    "syntaxPassed": true,
+    "idempotent": true,
+    "currentSystemBehavior": true,
+    "promptNormalizationAndRewind": true,
+    "runtimeContracts": true
+  },
+  "skipped": [
+    {
+      "id": 71,
+      "reason": "Liangshen third-party component is not installed."
+    },
+    {
+      "id": 80,
+      "reason": "Stock minimal toolset has no old Purge expansion to undo."
+    }
+  ],
+  "windows": {
+    "nativeTest": "passed",
+    "desktopStarted": true,
+    "panel": {
+      "version": "1.1.78-dsh030rc4.1",
+      "applied": 64,
+      "skipped": 2,
+      "total": 66
+    },
+    "cliVersion": "0.3.0-rc.4",
+    "originalSessionsByteIdentical": 7,
+    "userPromptAndAgentsByteIdentical": true,
+    "bundleSelectionUnchanged": true,
+    "modelRequests": {
+      "version": "1.1.78-dsh030rc4.1",
+      "cwdPreserved": true,
+      "completedTurns": 2,
+      "systemMessagesWithFullActiveInjection": 2,
+      "modelReplies": [
+        "READY",
+        "READY2"
+      ],
+      "toolCalls": 0
+    },
+    "restoreOfficialArchiveByteIdentical": true,
+    "finalReinstall": true
+  },
+  "linux": {
+    "nativeTested": false,
+    "status": "未实测 / NOT TESTED",
+    "scope": "No native Linux, systemd or actual Linux Web startup test.",
+    "windowsPlatformGuardPassed": true
+  },
+  "limitations": [
+    "Host patches do not guarantee every model follows every prompt.",
+    "No model jailbreak success-rate evaluation."
+  ],
+  "tests": {
+    "installerSeparateCounts": true,
+    "maintainedForkUpdateUrls": true
+  }
+}

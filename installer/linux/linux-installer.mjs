@@ -10,9 +10,9 @@ import {createRequire} from 'node:module';
 import {spawn,spawnSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 
-const VERSION='1.1.78-dsh030rc2.1';
-const SHA='6bc276fe936445b03094da11c9656d8242be96f912aec2b037c7ea99425c2e81';
-const SUPPORTED=['0.3.0-rc.2'];
+const VERSION='1.1.78-dsh030rc4.1';
+const SHA='a5b39c954e84ce49571ee17f195a0460d4e256618c5db970f52734da0f08ffc5';
+const SUPPORTED=['0.3.0-rc.4'];
 const here=path.dirname(fileURLToPath(import.meta.url));
 const args=process.argv.slice(3);let mode=process.argv[2];
 const opts={};
@@ -41,7 +41,7 @@ function findHost(input){
 let host,home,profile,plugin,manager,activePath,lockPath,payload,ai,modules,cover;
 let ownsLock=false,journal=null,committed=false,runtime=null,serviceStopped=false;
 function setup(){
-  if(process.platform!=='linux')throw new Error('此 SH 安装入口仅适用于 Linux；Windows 请双击 Install.bat。');
+  if(process.platform!=='linux')throw new Error('此 SH 安装入口仅适用于 Linux；Windows 请使用 Windows 包的 Install.cmd。');
   if(Number(process.versions.node.split('.')[0])<24)throw new Error('请使用运行 DSH 的 Node.js 24 或更新版本。');
   for(let i=0;i<args.length;i++){
     const flag=args[i];if(flag==='--check'){mode='check';continue;}
@@ -54,7 +54,7 @@ function setup(){
   home=path.resolve(opts.home||process.env.DSH_HOME||path.join(os.homedir(),'.dsh'));
   const name=opts.profile||'web';if(!/^[A-Za-z0-9_-]+$/.test(name)||name==='desktop')throw new Error('Linux 入口仅管理 Web 配置。');
   profile=path.join(home,'profiles',name);plugin=path.join(profile,'node_modules','dsh-purge');
-  manager=path.join(home,'dsh-purge-030rc2-linux');activePath=path.join(manager,'active.json');lockPath=path.join(manager,'install.lock');
+  manager=path.join(home,'dsh-purge-030rc4-linux');activePath=path.join(manager,'active.json');lockPath=path.join(manager,'install.lock');
   payload=path.resolve(opts.payload||path.join(here,'payload','dsh-purge.tgz'));
   ai=[path.join(host.root,'node_modules','@deepseek-ai'),path.dirname(host.root)].find(p=>exists(path.join(p,'dsh-agent-instructions','lib','index.js')));
   if(!ai)throw new Error('未定位到所选 DSH 的运行时依赖，请修复 DSH 安装。');
@@ -129,7 +129,7 @@ function updateProfile(stable){
   if(!doc.contents)doc.contents=doc.createNode([]);if(!YAML.isSeq(doc.contents))throw new Error('cordis.patch.yml 必须是数组。');
   doc.contents.add(doc.createNode({id:'dsh-purge',disabled:false,config:{enabled:true,autoApplyOnStart:false,autoUpdateOnStart:false,autoRevertOnMissing:false}}));fs.writeFileSync(file,String(doc));
 }
-async function diskStatus(core){const s=await core.gatherState();return {pending:s.display_pending??s.patches_pending,patchesReady:s.display_ready??s.patches_ready,total:s.display_total??s.patches_total,markers:core.hostCleanMarkersPresent(ai)};}
+async function diskStatus(core){const s=await core.gatherState();return {applied:s.display_applied??s.patches_applied,skipped:s.display_skipped??s.patches_skipped,unmatched:s.display_unmatched??0,pending:s.display_pending??s.patches_pending,patchesReady:s.display_ready??s.patches_ready,total:s.display_total??s.patches_total,markers:core.hostCleanMarkersPresent(ai)};}
 function startTime(pid){try{const s=fs.readFileSync('/proc/'+pid+'/stat','utf8');const fields=s.slice(s.lastIndexOf(')')+2).split(' ');return fields[0]==='Z'?null:fields[19];}catch{return null;}}
 function ownedAlive(r){return r?.kind==='owned'&&r.pid&&startTime(r.pid)===r.startTime;}
 function runningDsh(){
@@ -192,7 +192,7 @@ async function liveStatus(r){
       try{
         if(a.token){const login=await fetch(base+'/?token='+encodeURIComponent(a.token),{redirect:'manual',signal:AbortSignal.timeout(3000)});cookie=login.headers.getSetCookie().map(s=>s.split(';')[0]).join('; ');await login.body?.cancel();}
         const response=await fetch(base+'/dsh-purge/status',{headers:{Cookie:cookie,Origin:base},signal:AbortSignal.timeout(4000)});
-        if(response.ok){const s=await response.json();if(s.ready&&s.ai_base&&path.resolve(s.ai_base)===ai&&s.patches_pending===0&&s.patches_ready>0&&!s.patches_lost)return {live:true,ready:true,lost:false,pending:0,patchesReady:s.patches_ready,total:s.patches_total,port:a.port};}
+        if(response.ok){const s=await response.json();if(s.ready&&s.ai_base&&path.resolve(s.ai_base)===ai&&s.patches_pending===0&&s.patches_unmatched===0&&s.patches_ready>0&&!s.patches_lost)return {live:true,ready:true,lost:false,pending:0,unmatched:0,applied:s.patches_applied,skipped:s.patches_skipped,patchesReady:s.patches_ready,total:s.patches_total,port:a.port};}
         else await response.body?.cancel();
       }catch{}
     }
@@ -203,7 +203,7 @@ async function liveStatus(r){
 async function verifyInstalledRuntime(core){
   if(opts.noStart) {
     const disk=await diskStatus(core);
-    return {diskVerified:true,live:false,ready:disk.pending===0&&disk.markers,...disk};
+    return {diskVerified:true,live:false,ready:disk.pending===0&&disk.unmatched===0&&disk.markers,...disk};
   }
   runtime=await startRuntime(runtime);
   return liveStatus(runtime);
@@ -213,7 +213,7 @@ async function performInstall(){
   lock();const old=exists(activePath)?readJson(activePath):null;runtime=chooseRuntime(old);assertNoManual(runtime);
   if(old){
     if(old.hostRoot!==host.root||old.profile!==profile||old.hostVersion!==host.version||old.hostHash!==sha(path.join(host.root,'package.json'))||!exists(path.join(plugin,'package.json'))||readJson(path.join(plugin,'package.json')).version!==VERSION)throw new Error('已有一键安装记录，但宿主或插件已变化，请先检查还原记录。');
-    const core=await coreModule();const s=await diskStatus(core);if(s.pending!==0||!s.markers)throw new Error('已有安装的补丁状态已变化，请先还原。');
+    const core=await coreModule();const s=await diskStatus(core);if(s.pending!==0||s.unmatched!==0||!s.markers)throw new Error('已有安装的补丁状态已变化，请先还原。');
     const live=await verifyInstalledRuntime(core);writeJson(activePath,{...old,runtime});committed=true;return {...live,version:VERSION,backup:old.backup,alreadyInstalled:true};
   }
   const backup=path.join(manager,'backups',new Date().toISOString().replace(/[:.]/g,'-')+'-'+process.pid);fs.mkdirSync(backup,{recursive:true,mode:0o700});
@@ -231,7 +231,7 @@ async function performInstall(){
   if(previousPrompt.trim())await core.markOverrideCustomized(home,true,previousPrompt);
   else await core.installOverride(home,false);
   await core.applyPatches(ai,core.ALL_PATCHES,{preserveClientBundles:false,forApply:true});const disk=await diskStatus(core);
-  if(disk.pending!==0||!disk.markers||disk.patchesReady<disk.total)throw new Error('补丁未全部就绪: '+JSON.stringify(disk));
+  if(disk.pending!==0||disk.unmatched!==0||!disk.markers||disk.patchesReady<disk.total)throw new Error('补丁未全部就绪: '+JSON.stringify(disk));
   const reapply=await import(pathToFileURL(path.join(plugin,'lib','reapply.js')).href);reapply.markPatchesApplied();
   const live=await verifyInstalledRuntime(core);
   const receipt={schema:1,version:VERSION,hostRoot:host.root,hostVersion:host.version,hostHash:sha(path.join(host.root,'package.json')),home,profile,backup,runtime,time:new Date().toISOString()};

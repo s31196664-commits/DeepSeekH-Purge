@@ -47,7 +47,7 @@ with tempfile.TemporaryDirectory(prefix='.build-', dir=ROOT) as temporary:
         shutil.copyfile(payload, folder / 'payload' / 'dsh-purge.tgz')
         for name in ['LICENSE', 'LICENSE-COMMERCIAL.md', 'NOTICE']:
             shutil.copyfile(ROOT / name, folder / name)
-        shutil.copyfile(ROOT / 'verification' / '030rc2.json', folder / 'verification.json')
+        shutil.copyfile(ROOT / 'verification' / '030rc4.json', folder / 'verification.json')
         shutil.copyfile(ROOT / 'CHANGELOG.md', folder / 'RELEASE-NOTES.md')
         (folder / 'SHA256SUMS').write_text(digest + '  payload/dsh-purge.tgz\n', encoding='ascii')
         engine = folder / ('engine.mjs' if platform == 'windows' else 'linux-installer.mjs')

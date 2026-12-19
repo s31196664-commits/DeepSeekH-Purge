@@ -1,6 +1,6 @@
 @echo off
 if not exist "%~dp0Install.ps1" (
-  echo Incomplete package. Extract the entire dsh-purge-1.1.78-rc5.3-windows.zip first.
+  echo Incomplete package. Extract the entire Windows ZIP first.
   pause
   exit /b 1
 )

@@ -10,10 +10,10 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 process.noAsar = true;
-const VERSION = '1.1.78-dsh030rc2.1';
-const INSTALLER_VERSION = '1.1.78-dsh030rc2.1';
-const SHA256 = '6bc276fe936445b03094da11c9656d8242be96f912aec2b037c7ea99425c2e81';
-const SUPPORTED = ['0.3.0-rc.2'];
+const VERSION = '1.1.78-dsh030rc4.1';
+const INSTALLER_VERSION = '1.1.78-dsh030rc4.1';
+const SHA256 = 'a5b39c954e84ce49571ee17f195a0460d4e256618c5db970f52734da0f08ffc5';
+const SUPPORTED = ['0.3.0-rc.4'];
 const here = path.dirname(fileURLToPath(import.meta.url));
 const mode = process.argv[2];
 function arg(key, fallback = '') {
@@ -26,7 +26,7 @@ const resources = path.join(install, 'resources');
 const home = path.resolve(arg('--home', process.env.DSH_HOME || path.join(os.homedir(), '.dsh')));
 const profile = path.join(home, 'profiles', 'desktop');
 const plugin = path.join(profile, 'node_modules', 'dsh-purge');
-const manager = path.join(home, 'dsh-purge-030rc2');
+const manager = path.join(home, 'dsh-purge-030rc4');
 const activePath = path.join(manager, 'active.json');
 const payload = path.resolve(arg('--payload', path.join(here,'payload','dsh-purge.tgz')));
 const app = path.join(resources, 'app');
@@ -246,7 +246,8 @@ function updateProfile(tgz) {
 async function coreModule() {return import(pathToFileURL(path.join(plugin,'lib','core.js')).href);}
 async function diskStatus(core) {
   const s=await core.gatherState();
-  return {pending:s.display_pending??s.patches_pending,ready:s.display_ready??s.patches_ready,
+  return {applied:s.display_applied??s.patches_applied,skipped:s.display_skipped??s.patches_skipped,
+    unmatched:s.display_unmatched??0,pending:s.display_pending??s.patches_pending,ready:s.display_ready??s.patches_ready,
     total:s.display_total??s.patches_total,markers:core.hostCleanMarkersPresent(s.ai_base),sealed:exists(asar)};
 }
 async function performInstall(info) {
@@ -256,7 +257,7 @@ async function performInstall(info) {
     if(active.version===VERSION && readJson(path.join(plugin,'package.json')).version===VERSION && active.exe===exe && active.home===home && active.hostVersion===info.version && active.hostBuild===info.build) {
       const core=await coreModule();const s=await diskStatus(core);
       const pkg=readJson(path.join(profile,'package.json'));
-      if(s.pending===0 && s.markers && !s.sealed && pkg.dsh.profile.bundles.includes('dsh-purge'))
+      if(s.pending===0 && s.unmatched===0 && s.markers && !s.sealed && pkg.dsh.profile.bundles.includes('dsh-purge'))
         return {...s,alreadyInstalled:true,backup:active.backup,version:VERSION};
     }
     throw new Error('发现已有一键安装记录但状态已变化；请先还原该记录，或检查宿主更新后重新制作安装包');
@@ -296,7 +297,7 @@ async function performInstall(info) {
   if(errors.length)throw new Error('补丁写入失败: '+errors.map(x=>x.patch_id).join(','));
   await core.repairOfficialCliAfterUnpack(exe);
   const s=await diskStatus(core);
-  if(s.pending!==0 || !s.markers)throw new Error('补丁尚未全部生效，已停止安装: '+JSON.stringify(s));
+  if(s.pending!==0 || s.unmatched!==0 || !s.markers)throw new Error('补丁尚未全部生效，已停止安装: '+JSON.stringify(s));
   const reapply=await import(pathToFileURL(path.join(plugin,'lib','reapply.js')).href);
   reapply.markPatchesApplied();
   if(exists(asar))fs.renameSync(asar,path.join(resources,'app.asar.rc5-'+id)); // Preserve the archive as well as its journal snapshot.
