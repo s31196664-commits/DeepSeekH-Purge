@@ -10,10 +10,10 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 process.noAsar = true;
-const VERSION = '1.1.78-dsh030rc4.1';
-const INSTALLER_VERSION = '1.1.78-dsh030rc4.1';
-const SHA256 = 'a5b39c954e84ce49571ee17f195a0460d4e256618c5db970f52734da0f08ffc5';
-const SUPPORTED = ['0.3.0-rc.4'];
+const VERSION = '1.1.78-dsh030rc5.1';
+const INSTALLER_VERSION = '1.1.78-dsh030rc5.1';
+const SHA256 = '0e4a52556fbbab6dd09e34f1d50b4febf0ed7c89316dda642112457836265795';
+const SUPPORTED = ['0.3.0-rc.5'];
 const here = path.dirname(fileURLToPath(import.meta.url));
 const mode = process.argv[2];
 function arg(key, fallback = '') {
@@ -26,7 +26,7 @@ const resources = path.join(install, 'resources');
 const home = path.resolve(arg('--home', process.env.DSH_HOME || path.join(os.homedir(), '.dsh')));
 const profile = path.join(home, 'profiles', 'desktop');
 const plugin = path.join(profile, 'node_modules', 'dsh-purge');
-const manager = path.join(home, 'dsh-purge-030rc4');
+const manager = path.join(home, 'dsh-purge-030rc5');
 const activePath = path.join(manager, 'active.json');
 const payload = path.resolve(arg('--payload', path.join(here,'payload','dsh-purge.tgz')));
 const app = path.join(resources, 'app');

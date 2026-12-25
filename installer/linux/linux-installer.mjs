@@ -10,9 +10,9 @@ import {createRequire} from 'node:module';
 import {spawn,spawnSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 
-const VERSION='1.1.78-dsh030rc4.1';
-const SHA='a5b39c954e84ce49571ee17f195a0460d4e256618c5db970f52734da0f08ffc5';
-const SUPPORTED=['0.3.0-rc.4'];
+const VERSION='1.1.78-dsh030rc5.1';
+const SHA='0e4a52556fbbab6dd09e34f1d50b4febf0ed7c89316dda642112457836265795';
+const SUPPORTED=['0.3.0-rc.5'];
 const here=path.dirname(fileURLToPath(import.meta.url));
 const args=process.argv.slice(3);let mode=process.argv[2];
 const opts={};
@@ -54,7 +54,7 @@ function setup(){
   home=path.resolve(opts.home||process.env.DSH_HOME||path.join(os.homedir(),'.dsh'));
   const name=opts.profile||'web';if(!/^[A-Za-z0-9_-]+$/.test(name)||name==='desktop')throw new Error('Linux 入口仅管理 Web 配置。');
   profile=path.join(home,'profiles',name);plugin=path.join(profile,'node_modules','dsh-purge');
-  manager=path.join(home,'dsh-purge-030rc4-linux');activePath=path.join(manager,'active.json');lockPath=path.join(manager,'install.lock');
+  manager=path.join(home,'dsh-purge-030rc5-linux');activePath=path.join(manager,'active.json');lockPath=path.join(manager,'install.lock');
   payload=path.resolve(opts.payload||path.join(here,'payload','dsh-purge.tgz'));
   ai=[path.join(host.root,'node_modules','@deepseek-ai'),path.dirname(host.root)].find(p=>exists(path.join(p,'dsh-agent-instructions','lib','index.js')));
   if(!ai)throw new Error('未定位到所选 DSH 的运行时依赖，请修复 DSH 安装。');

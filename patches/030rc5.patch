@@ -1,0 +1,8 @@
+--- a/lib/compat-030rc2.js
++++ b/lib/compat-030rc2.js
+@@ -1,4 +1,4 @@
+-// Compatibility matches verified on official DSH 0.3.0-rc.2 and 0.3.0-rc.4.
++// Compatibility matches verified on official DSH 0.3.0-rc.2, 0.3.0-rc.4 and 0.3.0-rc.5.
+ import fs from 'node:fs';
+ import path from 'node:path';
+ const additions = {

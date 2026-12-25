@@ -1,0 +1,71 @@
+{
+  "pluginVersion": "1.1.78-dsh030rc5.1",
+  "targetHost": "0.3.0-rc.5",
+  "hostBuild": "2166715e06e8545311716ac63f070f8ee8edcb19",
+  "isolation": {
+    "source": "Official desktop installer; signature and SHA512 verified",
+    "patches": {
+      "applied": 64,
+      "pending": 0,
+      "unmatched": 0,
+      "skipped": 2,
+      "total": 66,
+      "ready": 66
+    },
+    "syntaxFiles": 48,
+    "syntaxPassed": true,
+    "idempotent": true,
+    "currentSystemBehavior": true,
+    "promptNormalizationAndRewind": true,
+    "runtimeContracts": true,
+    "newReplacementRulesRequired": false
+  },
+  "skipped": [
+    {
+      "id": 71,
+      "reason": "Liangshen component is not installed."
+    },
+    {
+      "id": 80,
+      "reason": "Stock minimal toolset has no old Purge expansion to undo."
+    }
+  ],
+  "windows": {
+    "nativeTest": "passed",
+    "desktopStarted": true,
+    "panel": {
+      "version": "1.1.78-dsh030rc5.1",
+      "applied": 64,
+      "skipped": 2,
+      "pending": 0,
+      "unmatched": 0,
+      "total": 66
+    },
+    "cliVersion": "0.3.0-rc.5",
+    "userPromptAndAgentsByteIdentical": true,
+    "bundleSelectionUnchanged": true,
+    "modelRequests": {
+      "version": "1.1.78-dsh030rc5.1",
+      "cwdPreserved": true,
+      "completedTurns": 2,
+      "systemMessagesWithFullActiveInjection": 2,
+      "modelReplies": [
+        "适配验证通过",
+        "第二轮验证通过"
+      ],
+      "toolCalls": 0
+    },
+    "originalSessionsByteIdenticalImmediatelyAfterInstall": 30,
+    "sessionFilesByteIdenticalAfterStartup": 29,
+    "sessionFilesWithOnlyAppendedEndSeed": 1,
+    "originalCompressedSessionPrefixesIntact": true
+  },
+  "linux": {
+    "nativeTested": false,
+    "status": "未实测 / NOT TESTED",
+    "windowsPlatformGuardPassed": true
+  },
+  "limitations": [
+    "No model jailbreak success-rate evaluation."
+  ]
+}

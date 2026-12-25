@@ -1,6 +1,6 @@
-# DSH Purge 1.1.78-dsh030rc4.1 — Linux Web/CLI
+# DSH Purge 1.1.78-dsh030rc5.1 — Linux Web/CLI
 
-适配已安装的官方 **@deepseek-ai/dsh 0.3.0-rc.4**，需要运行 DSH 的 **Node.js 24+**。
+适配已安装的官方 **@deepseek-ai/dsh 0.3.0-rc.5**，需要运行 DSH 的 **Node.js 24+**。
 本包用于 `dsh web`，不处理 AppImage 或 Linux 桌面客户端。
 基于 [YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge) 1.1.78 修改，非上游官方发布。
 版权和许可证见 LICENSE、LICENSE-COMMERCIAL.md、NOTICE。
@@ -48,12 +48,12 @@ dsh web
 如果与已运行的用户服务一起使用，会先停止该服务并保持停止状态；需要自行启动。
 安装器只管理 systemd **用户服务**，不管理 root 系统服务。请使用 DSH 所属用户运行。
 
-安装前备份与日志放在 `$DSH_HOME/dsh-purge-030rc4-linux`，失败自动回滚宿主和原配置。
+安装前备份与日志放在 `$DSH_HOME/dsh-purge-030rc5-linux`，失败自动回滚宿主和原配置。
 重复安装复用原备份；版本改变时拒绝直接覆盖旧备份还原。
 
 ## 本版验证范围
 
-针对官方 0.3.0-rc.4 文件副本：64 项已应用、2 项跳过、0 项待应用、0 项未匹配，保留原来的 66 项显示分组。
+针对官方 0.3.0-rc.5 文件副本：64 项已应用、2 项跳过、0 项待应用、0 项未匹配，保留原来的 66 项显示分组。
 48 个相关 JS 文件通过语法检查，重复应用不改写已完成的补丁；提示词当前值、换行去重与回溯行为检查通过。
 两项跳过分别是未安装的 Liangshen 组件，以及无需恢复旧改动的 minimal 工具集。
 Windows 实机结果以本包 verification.json 为准。**Linux 未实测**，不代表原生 Linux、systemd 或 Web 生命周期验证通过。
