@@ -1,97 +1,18 @@
 {
   "name": "dsh-purge",
-  "version": "1.1.78-dsh030rc5.1",
-  "description": "DeepSeek Harness 破甲：让所有模型都能破甲，不同模型可换不同提示词；默认提示词面向国模「小码酱」。Jailbreak for every model — swap prompts per model. 求 Star 收藏 ⭐ 如要二开，请查看署名要求部分",
+  "version": "1.1.78-dsh040rc2.1",
+  "description": "DeepSeek Harness 自定义人格与提示词维护版",
   "type": "module",
-  "main": "lib/index.js",
+  "main": "index.js",
   "exports": {
-    ".": {
-      "default": "./lib/index.js"
-    },
-    "./client": "./client.js",
-    "./redteam": "./lib/redteam/index.js",
-    "./redteam/store": "./lib/redteam/store.js",
-    "./redteam/ui": "./lib/redteam/ui.js",
-    "./redteam/tools": "./lib/redteam/tools.js",
+    ".": "./index.js",
     "./package.json": "./package.json"
   },
-  "bin": {
-    "dsh-purge": "bin/dsh-purge.js"
-  },
-  "files": [
-    "lib",
-    "!lib/default-prompt-inject.md",
-    "bin",
-    "docs",
-    "presets",
-    "scripts",
-    "client.js",
-    "cordis.patch.yml",
-    "screenshots.json",
-    "README.md",
-    "README.zh-CN.md",
-    "LICENSE",
-    "NOTICE"
-  ],
-  "scripts": {
-    "embed-prompt": "node scripts/embed-default-prompt.mjs",
-    "build:client": "node scripts/build-client.mjs",
-    "postinstall": "node scripts/ensure-profile-bundle.mjs"
-  },
+  "files": ["index.js", "cordis.patch.yml", "README.md", "LICENSE", "NOTICE"],
   "license": "Apache-2.0",
-  "keywords": [
-    "dsh",
-    "dsh-plugin",
-    "dsh-plugins",
-    "网络安全",
-    "红队评测",
-    "llm-security",
-    "harness-security",
-    "deepseek-harness",
-    "red-team",
-    "instructions",
-    "rules",
-    "prompt-eval",
-    "agent"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/s31196664-commits/DeepSeekH-Purge.git"
-  },
-  "homepage": "https://github.com/s31196664-commits/DeepSeekH-Purge",
-  "bugs": {
-    "url": "https://github.com/s31196664-commits/DeepSeekH-Purge/issues"
-  },
+  "repository": "https://github.com/s31196664-commits/DeepSeekH-Purge",
   "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "platform": "web",
-      "inject": [
-        "@deepseek-ai/dsh-client-connection",
-        "@deepseek-ai/dsh-client-runtime",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-slots",
-        "@deepseek-ai/dsh-client-ui-settings",
-        "@deepseek-ai/dsh-client-ui-conversation"
-      ]
-    },
-    "install": {
-      "preferred": "tarball",
-      "tarball": "https://github.com/s31196664-commits/DeepSeekH-Purge/raw/refs/heads/main/downloads/dsh-purge-1.1.78-dsh030rc5.1.tgz",
-      "zip": "https://codeload.github.com/s31196664-commits/DeepSeekH-Purge/zip/refs/heads/main",
-      "git": "https://github.com/s31196664-commits/DeepSeekH-Purge.git"
-    }
+    "bundle": { "patch": "./cordis.patch.yml" }
   },
-  "publishConfig": {
-    "access": "public"
-  },
-  "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.1"
-  },
-  "engines": {
-    "node": ">=24.22.3"
-  },
-  "dshTarget": "0.3.0-rc.5"
+  "dshTarget": "0.4.0-rc.2"
 }
